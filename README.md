@@ -3,7 +3,7 @@
   <img src="assets/hero_light.png" alt="Binyao Guo. Computational science: scientific machine learning, neural operators, differentiable simulation. A Cahn–Hilliard phase field drawn on 32², 64², 128² and 256² grids." width="100%">
 </picture>
 
-I am a computational scientist and PhD researcher at the University of Minnesota, advised by [Prof. QiZhi He](https://qzhe.umn.edu/) in the [Intelligent Mechanics Lab](https://github.com/IntelligentMechanicsLab). I build neural operators, reduced-order models, and differentiable solvers for physical simulation, and I couple the learned models with numerical methods so they can be tested against classical PDE solvers. Applications range from fluid flow and phase separation to wave propagation, electromagnetics, and path-dependent solid mechanics. I also fine-tune small language models to write numerical solvers from plain-English problem statements and check the generated code by its convergence order. Most of my work is in Python, JAX, and PyTorch. I am also interested in physics-informed machine learning, topology optimization, data-driven constitutive modeling, and 3D computer vision.
+I am a computational scientist and PhD researcher at the University of Minnesota, advised by [Prof. QiZhi He](https://qzhe.umn.edu/) in the [Intelligent Mechanics Lab](https://github.com/IntelligentMechanicsLab). I build neural operators, reduced-order models, and differentiable solvers for physical simulation, and I couple the learned models with numerical methods so they can be tested against classical PDE solvers. Applications range from fluid flow and phase separation to wave propagation, electromagnetics, and path-dependent solid mechanics. Most of my work is in Python, JAX, and PyTorch. I am also interested in physics-informed machine learning, topology optimization, data-driven constitutive modeling, and 3D computer vision.
 
 I am also pursuing an M.S. in Computer Science at Minnesota. Before that I earned an M.S. at the University of Illinois Urbana-Champaign (2023) and a dual-degree B.Eng. from the University of Leeds and Southwest Jiaotong University (2021). I hold a UMN Data Science Initiative ADC Graduate Fellowship (2025).
 
@@ -20,14 +20,6 @@ Write to me at [guo00544@umn.edu](mailto:guo00544@umn.edu).
 The Spectral Autoencoding Neural Operator is a nonlinear model-reduction method that is not tied to one grid: it compresses PDE fields by reducing their spectral degrees of freedom. Hierarchical Fourier-mode reduction, spectral resampling, and projected nonlinear layers remove the fixed-grid dependence of convolutional autoencoders and reduce aliasing. On Navier–Stokes, advection, Cahn–Hilliard, and Darcy fields, one trained model gives consistent outputs and latent codes on 32² to 256² grids. Extended to variational field generation and latent dynamics, it lowers the Wave-equation trajectory error from 0.4353 to 0.1914 (56%) against RONOM at matched latent dimension.
 
 <sub>Top: Cahn–Hilliard rollout, ground truth and SANO. Bottom: a single latent code decoded on four grids.</sub>
-
-### Verified groundwater-flow solvers from natural language
-
-<img src="assets/llm_darcy_solver.png" alt="Worked example: a plain-English aquifer problem with two pumping wells and layered conductivity, an excerpt of the target finite-volume solver, the computed head field, and a two-grid check that keeps the correct solver and rejects two buggy variants" width="640">
-
-A template generator writes 2D steady Darcy-flow problems in plain English, with heterogeneous and anisotropic conductivity, wells, and mixed boundary conditions, each paired with a second-order finite-volume solver. Generated code is checked by its convergence order on two grids. This check rejects none of 2,000 correct runs and accepts 0.5% of 1,857 single-bug mutants, while execution and mass-balance checks accept over 94% of the same mutants. Qwen3-8B fine-tuned on 2,000 verified solvers passes 99.7% of in-distribution and 99.8% of held-out-combination test problems, level with GPT-6.2 Sol, running locally in about 1,000 generated tokens; the untuned model passes 0%. On pairs of problems that differ in one physical fact, such as a well that injects instead of extracts, it solves both members of only 45% of pairs. Replacing a quarter of the training problems with paraphrases and minimal pairs raises this to 87% with no loss in test accuracy.
-
-**B. Guo** and H. Du. Submitted to ICCS 2027. [Code](https://github.com/Binyao111/right-numerics-wrong-physics).
 
 ### HANO: learning path-dependent materials from short histories
 
@@ -59,6 +51,7 @@ A local-support, sparse reproducing kernel particle method written in JAX. Eleme
 - **DOE Genesis Mission: AI-guided critical mineral extraction.** PCA and autoencoder representations of pore-network dissolution and precipitation fields, with clustering and supervised models relating latent regimes, clogging labels, and reaction–transport parameters.
 - **NSRI: generative learning for hypersonic flowfields.** A latent diffusion model trained to generate 2D hypersonic cylinder flowfields, as a learned prior for Bayesian inference from sparse observations.
 - **HANO inside JAX-FEM (NSF).** Nonlinear equilibrium solves with Newton iterations, Jacobian-vector products, GMRES, and line search. In a single cyclic J2-plasticity test over 18 load increments, the final-state errors were 2.90% in stress, 1.05% in displacement, and 0.96% in reaction force.
+- **Language models that write groundwater-flow solvers.** Qwen3-8B fine-tuned to turn plain-English 2D Darcy-flow problems into finite-volume solvers, with each generated solver checked by its convergence order on two grids (submitted to ICCS 2027, [code](https://github.com/Binyao111/right-numerics-wrong-physics)).
 - **Differentiable neural-integrated meshfree method.** Architecture variants, including CNN replacements for dense networks, for forward and inverse finite-strain hyperelasticity (second author, *Engineering with Computers*, 2025).
 
 ## Earlier work: 3D vision and robotics
