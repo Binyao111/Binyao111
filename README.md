@@ -43,6 +43,14 @@ R. Devera, **B. Guo**, B. Liang, Q. He, and J. Sun. Preprint, 2026; under review
 
 A local-support, sparse reproducing kernel particle method written in JAX. Element tangents are batched with `vmap`, essential boundary conditions are imposed through sparse KKT constraints, and the solve runs on the GPU in double precision. For a plate with a hole under cyclic J2 plasticity with kinematic hardening, the reference solve converges in all 50 load increments (428 nodes, 5,446 integration points, about 60 s). With HANO as the constitutive model inside the same Newton solve, the coupled stress field at the cycle-2 negative peak stays within 1.58% relative L2 of the reference. Part of an NSF project on differentiable solvers and neural constitutive models.
 
+### Verified groundwater-flow solvers from natural language
+
+<img src="assets/llm_darcy_solver.png" alt="Worked example: a plain-English aquifer problem with two pumping wells and layered conductivity, an excerpt of the target finite-volume solver, the computed head field, and a two-grid check that keeps the correct solver and rejects two buggy variants" width="640">
+
+A template generator writes 2D steady Darcy-flow problems in plain English, with heterogeneous and anisotropic conductivity, wells, and mixed boundary conditions, each paired with a second-order finite-volume solver. Generated code is checked by its convergence order on two grids. This check rejects none of 2,000 correct runs and accepts 0.5% of 1,857 single-bug mutants, while execution and mass-balance checks accept over 94% of the same mutants. Qwen3-8B fine-tuned on 2,000 verified solvers passes 99.7% of in-distribution and 99.8% of held-out-combination test problems, level with GPT-6.2 Sol, running locally in about 1,000 generated tokens; the untuned model passes 0%. On pairs of problems that differ in one physical fact, such as a well that injects instead of extracts, it solves both members of only 45% of pairs. Replacing a quarter of the training problems with paraphrases and minimal pairs raises this to 87% with no loss in test accuracy.
+
+**B. Guo** and H. Du. Submitted. [Code](https://github.com/Binyao111/right-numerics-wrong-physics).
+
 ## Other PhD projects
 
 <img src="assets/other_phd_work.jpg" alt="Thumbnails: ANSYS HFSS electric field in two waveguides, and two pore-network dissolution patterns" width="560">
@@ -51,7 +59,6 @@ A local-support, sparse reproducing kernel particle method written in JAX. Eleme
 - **DOE Genesis Mission: AI-guided critical mineral extraction.** PCA and autoencoder representations of pore-network dissolution and precipitation fields, with clustering and supervised models relating latent regimes, clogging labels, and reaction–transport parameters.
 - **NSRI: generative learning for hypersonic flowfields.** A latent diffusion model trained to generate 2D hypersonic cylinder flowfields, as a learned prior for Bayesian inference from sparse observations.
 - **HANO inside JAX-FEM (NSF).** Nonlinear equilibrium solves with Newton iterations, Jacobian-vector products, GMRES, and line search. In a single cyclic J2-plasticity test over 18 load increments, the final-state errors were 2.90% in stress, 1.05% in displacement, and 0.96% in reaction force.
-- **Language models that write groundwater-flow solvers.** Qwen3-8B fine-tuned to turn plain-English 2D Darcy-flow problems into finite-volume solvers, with each generated solver checked by its convergence order on two grids (submitted to ICCS 2027, [code](https://github.com/Binyao111/right-numerics-wrong-physics)).
 - **Differentiable neural-integrated meshfree method.** Architecture variants, including CNN replacements for dense networks, for forward and inverse finite-strain hyperelasticity (second author, *Engineering with Computers*, 2025).
 
 ## Earlier work: 3D vision and robotics
@@ -116,10 +123,10 @@ Related paper: publication 8 below.
 4. R. Devera, **B. Guo**, B. Liang, Q. He, and J. Sun. Neural Topology Optimization with Principled Constrained Optimization. Preprint, 2026; under review at *SIAM Journal on Scientific Computing*.
 5. **B. Guo** and Q. He. Spectral Autoencoding Neural Operator (SANO): Discretization-Consistent Nonlinear Reduced Representations of Scientific Fields. Manuscript in preparation.
 6. S. Dietterich, **B. Guo**, S. Hanany, and Q. He. Advancing Data-Driven Electromagnetics Simulations with the Convolutional Auto-Encoder. Manuscript in preparation.
+7. **B. Guo** and H. Du. Verified Numerics from Natural Language: Teaching a Small Language Model to Write Groundwater-Flow Solvers. Submitted. [Code](https://github.com/Binyao111/right-numerics-wrong-physics)
 
 **Conference papers**
 
-7. **B. Guo** and H. Du. Verified Numerics from Natural Language: Teaching a Small Language Model to Write Groundwater-Flow Solvers. Submitted to *ICCS 2027* (Springer LNCS). [Code](https://github.com/Binyao111/right-numerics-wrong-physics)
 8. Y. Zhao, **B. Guo**, I. Aziz, and M. Alipour. An Optimization Framework for UAS-Based Infrastructure Inspection Path Planning. *ASCE i3CE 2023*, 890–898, 2023. [Paper](https://doi.org/10.1061/9780784485248.107)
 9. Y. Zhao, **B. Guo**, H. Che, and M. Alipour. Developing Human Sensing Platforms for Digitizing Visual Inspections of Critical Infrastructure. *ASCE Conference Proceedings*, 340–353, 2023. [Paper](https://doi.org/10.1061/9780784484777.030)
 
