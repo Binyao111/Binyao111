@@ -3,7 +3,7 @@
   <img src="assets/hero_light.png" alt="Binyao Guo. Computational science: scientific machine learning, neural operators, differentiable simulation. A Cahn–Hilliard phase field drawn on 32², 64², 128² and 256² grids." width="100%">
 </picture>
 
-I am a computational scientist and PhD researcher at the University of Minnesota, advised by [Prof. QiZhi He](https://qzhe.umn.edu/) in the [Intelligent Mechanics Lab](https://github.com/IntelligentMechanicsLab). I build neural operators, reduced-order models, and differentiable solvers for physical simulation, and I couple the learned models with numerical methods so they can be tested against classical PDE solvers. Applications range from fluid flow and phase separation to wave propagation, electromagnetics, and path-dependent solid mechanics. Most of my work is in Python, JAX, and PyTorch. I am also interested in physics-informed machine learning, topology optimization, data-driven constitutive modeling, and 3D computer vision.
+I am a computational scientist and PhD researcher at the University of Minnesota, advised by [Prof. QiZhi He](https://qzhe.umn.edu/) in the [Intelligent Mechanics Lab](https://github.com/IntelligentMechanicsLab). I build neural operators, reduced-order models, and differentiable solvers for physical simulation, and I couple the learned models with numerical methods so they can be tested against classical PDE solvers. Applications range from fluid flow and phase separation to wave propagation, electromagnetics, and path-dependent solid mechanics. I also fine-tune small language models to write numerical solvers from plain-English problem statements and check the generated code by its convergence order. Most of my work is in Python, JAX, and PyTorch. I am also interested in physics-informed machine learning, topology optimization, data-driven constitutive modeling, and 3D computer vision.
 
 I am also pursuing an M.S. in Computer Science at Minnesota. Before that I earned an M.S. at the University of Illinois Urbana-Champaign (2023) and a dual-degree B.Eng. from the University of Leeds and Southwest Jiaotong University (2021). I hold a UMN Data Science Initiative ADC Graduate Fellowship (2025).
 
@@ -20,6 +20,14 @@ Write to me at [guo00544@umn.edu](mailto:guo00544@umn.edu).
 The Spectral Autoencoding Neural Operator is a nonlinear model-reduction method that is not tied to one grid: it compresses PDE fields by reducing their spectral degrees of freedom. Hierarchical Fourier-mode reduction, spectral resampling, and projected nonlinear layers remove the fixed-grid dependence of convolutional autoencoders and reduce aliasing. On Navier–Stokes, advection, Cahn–Hilliard, and Darcy fields, one trained model gives consistent outputs and latent codes on 32² to 256² grids. Extended to variational field generation and latent dynamics, it lowers the Wave-equation trajectory error from 0.4353 to 0.1914 (56%) against RONOM at matched latent dimension.
 
 <sub>Top: Cahn–Hilliard rollout, ground truth and SANO. Bottom: a single latent code decoded on four grids.</sub>
+
+### Verified groundwater-flow solvers from natural language
+
+<img src="assets/llm_darcy_solver.png" alt="Worked example: a plain-English aquifer problem with two pumping wells and layered conductivity, an excerpt of the target finite-volume solver, the computed head field, and a two-grid check that keeps the correct solver and rejects two buggy variants" width="640">
+
+A template generator writes 2D steady Darcy-flow problems in plain English, with heterogeneous and anisotropic conductivity, wells, and mixed boundary conditions, each paired with a second-order finite-volume solver. Generated code is checked by its convergence order on two grids. This check rejects none of 2,000 correct runs and accepts 0.5% of 1,857 single-bug mutants, while execution and mass-balance checks accept over 94% of the same mutants. Qwen3-8B fine-tuned on 2,000 verified solvers passes 99.7% of in-distribution and 99.8% of held-out-combination test problems, level with GPT-6.2 Sol, running locally in about 1,000 generated tokens; the untuned model passes 0%. On pairs of problems that differ in one physical fact, such as a well that injects instead of extracts, it solves both members of only 45% of pairs. Replacing a quarter of the training problems with paraphrases and minimal pairs raises this to 87% with no loss in test accuracy.
+
+**B. Guo** and H. Du. Submitted to ICCS 2027. [Code](https://github.com/Binyao111/right-numerics-wrong-physics).
 
 ### HANO: learning path-dependent materials from short histories
 
@@ -98,7 +106,7 @@ A framework for planning automated robotic data collection by simulating differe
 4. Structure-from-motion maps the detected defects onto the 3D model.
 5. Quantitative metrics computed on the mapped defects score each path and guide flight planning for real UAV missions.
 
-Related paper: publication 7 below.
+Related paper: publication 8 below.
 
 </details>
 
@@ -118,15 +126,17 @@ Related paper: publication 7 below.
 
 **Conference papers**
 
-7. Y. Zhao, **B. Guo**, I. Aziz, and M. Alipour. An Optimization Framework for UAS-Based Infrastructure Inspection Path Planning. *ASCE i3CE 2023*, 890–898, 2023. [Paper](https://doi.org/10.1061/9780784485248.107)
-8. Y. Zhao, **B. Guo**, H. Che, and M. Alipour. Developing Human Sensing Platforms for Digitizing Visual Inspections of Critical Infrastructure. *ASCE Conference Proceedings*, 340–353, 2023. [Paper](https://doi.org/10.1061/9780784484777.030)
+7. **B. Guo** and H. Du. Verified Numerics from Natural Language: Teaching a Small Language Model to Write Groundwater-Flow Solvers. Submitted to *ICCS 2027* (Springer LNCS). [Code](https://github.com/Binyao111/right-numerics-wrong-physics)
+8. Y. Zhao, **B. Guo**, I. Aziz, and M. Alipour. An Optimization Framework for UAS-Based Infrastructure Inspection Path Planning. *ASCE i3CE 2023*, 890–898, 2023. [Paper](https://doi.org/10.1061/9780784485248.107)
+9. Y. Zhao, **B. Guo**, H. Che, and M. Alipour. Developing Human Sensing Platforms for Digitizing Visual Inspections of Critical Infrastructure. *ASCE Conference Proceedings*, 340–353, 2023. [Paper](https://doi.org/10.1061/9780784484777.030)
 
 **Thesis**
 
-9. **B. Guo**. Quality Assessment of 3D Printed Concrete Through Point Cloud Data Analysis. M.S. thesis, University of Illinois Urbana-Champaign, 2023.
+10. **B. Guo**. Quality Assessment of 3D Printed Concrete Through Point Cloud Data Analysis. M.S. thesis, University of Illinois Urbana-Champaign, 2023.
 
 ## Tools
 
 **Programming and frameworks.** Python, JAX, PyTorch, MATLAB, automatic differentiation.<br>
 **Numerical methods.** FEM, RKPM, Newton methods, JVP and GMRES, Fourier representations, PCA and POD, nonlinear mechanics, ANSYS HFSS, Abaqus.<br>
-**Scientific machine learning.** Neural operators, autoencoders and VAEs, latent diffusion, Neural ODE surrogates, autoregressive training, cross-resolution evaluation.<img src="https://komarev.com/ghpvc/?username=Binyao111" width="0" height="0" alt="">
+**Scientific machine learning.** Neural operators, autoencoders and VAEs, latent diffusion, Neural ODE surrogates, autoregressive training, cross-resolution evaluation.<br>
+**Language models for scientific code.** LoRA supervised fine-tuning of open-weight LLMs, verifier-filtered training data, convergence-order checks of generated solvers.<img src="https://komarev.com/ghpvc/?username=Binyao111" width="0" height="0" alt="">
