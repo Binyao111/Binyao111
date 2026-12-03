@@ -80,6 +80,16 @@ At the University of Illinois Urbana-Champaign (2021–2023).
   </tr>
 </table>
 
+<table>
+  <tr>
+    <td width="180" valign="top"><img src="assets/uiuc_photogrammetry_pointcloud.jpg" alt="Dense colored point cloud of a cracked specimen, reconstructed from photographs with structure-from-motion" width="180"></td>
+    <td valign="top">
+      <b>Photogrammetric digital twin with 3D defect segmentation</b><br>
+      <sub>A U-Net segments surface cracks at pixel level, structure-from-motion reconstructs a dense point cloud from the same photographs, and the crack pixels are back-projected to their 3D locations. A DBSCAN-based filter removes reconstruction noise without user-set parameters. <a href="https://youtu.be/vxCNDFv2IHo">Video</a>.</sub>
+    </td>
+  </tr>
+</table>
+
 <details>
 <summary><b>Point-cloud quality assessment: aims and methods</b></summary>
 <br>
