@@ -140,3 +140,15 @@ Related paper: publication 8 below.
 **Numerical methods.** FEM, RKPM, Newton methods, JVP and GMRES, Fourier representations, PCA and POD, nonlinear mechanics, ANSYS HFSS, Abaqus.<br>
 **Scientific machine learning.** Neural operators, autoencoders and VAEs, latent diffusion, Neural ODE surrogates, autoregressive training, cross-resolution evaluation.<br>
 **Language models for scientific code.** LoRA supervised fine-tuning of open-weight LLMs, verifier-filtered training data, convergence-order checks of generated solvers.<img src="https://komarev.com/ghpvc/?username=Binyao111" width="0" height="0" alt="">
+
+<details>
+<summary><b>Beyond research</b></summary>
+<br>
+
+Outside research I spend my time on travel, fitness, and cooking.
+
+<img src="assets/life_boat.jpg" alt="Out on the water at dusk, with a city skyline behind" width="120"> <img src="assets/life_skydive.jpg" alt="A tandem skydive under canopy" width="120"> <img src="assets/life_flight.jpg" alt="A scenic flight, wearing a headset" width="120"> <img src="assets/life_gym.jpg" alt="Training at the gym" width="120"> <img src="assets/life_dumplings.jpg" alt="A tray of homemade dumplings" width="120"> <img src="assets/life_dinner.jpg" alt="A home-cooked dinner spread" width="120">
+
+<sub>On the water, a tandem skydive, a scenic flight, the gym, and two home-cooked meals.</sub>
+
+</details>
